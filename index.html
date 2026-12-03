@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aryamaan Basu Roy</title>
+<meta name="description" content="Aryamaan Basu Roy: ML engineer and researcher. AutoML, uncertainty quantification, time series and computer vision. M.Sc. RWTH Aachen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal research site: calm, precise, bold up top, a working notebook below
+   IDEA   figures from a time-series paper: forecast + conformal interval up top, then each project drawn as its own mechanism
+   PICTURE hero plot cycling augmentations; furnace scene, primitive-screening grid, dumbbells, package cards, a linked-list career rail
+   COLOUR ultramarine field, white ground, ink, coral accent for results and the vision thread
+   TYPE   Spectral display + Inter text, JetBrains Mono only for install commands
+   LAYOUT name across the top, plot full width; project rows text beside figure; rail scrolls sideways; stacks under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);--mute:light-dark(#56555f,#a6a6ba);--rule:light-dark(#dfe0ea,#2a2d42);--tint:light-dark(#f3f4ff,#151729);--blue:light-dark(#1d2bd8,#7480ff);--field:light-dark(#1d2bd8,#161c8f);--coral:light-dark(#e8492a,#ff7a59);--steel:light-dark(#3b3f4e,#2b2f3d);--road:light-dark(#cfd2dd,#23273a);--brick:light-dark(#6a6f82,#4a4f62)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,.rail:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:clamp(22px,2.4vw,26px);font-weight:500}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.tinted{background:var(--tint)}
+.hero{background:var(--field);color:#fff;padding-bottom:0}
+.hero a{color:#fff}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center;margin-bottom:clamp(28px,5vw,64px)}
+nav .me{font-family:Spectral,Georgia,serif;font-size:20px;text-decoration:none;font-weight:600}
+nav ul{display:flex;flex-wrap:wrap;gap:0 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;opacity:.88;padding:10px 0;display:inline-block}
+nav ul a:hover{opacity:1;text-decoration:underline}
+.hero h1{font-size:clamp(44px,7.4vw,84px);font-weight:500;max-width:14ch}
+.lede{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);margin-top:22px;align-items:end}
+.lede p{font-size:18px;color:#e6e8ff;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.55);border-radius:999px;text-decoration:none;font-weight:500;white-space:nowrap}
+.cta a.main{background:#fff;color:#1d2bd8;border-color:#fff}
+.cta a:hover{background:rgba(255,255,255,.14)}
+.cta a.main:hover{background:#e9ebff}
+.fig{position:relative;height:clamp(240px,30vw,340px);margin-top:clamp(24px,4vw,44px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:500 13.5px Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--field);stroke-width:5px}
+.cap{font-size:13px;color:#c9ccff;padding:10px 0 18px;margin:0}
+.ghost{transition:opacity .5s ease}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,5vw,72px)}
+.intro .lead{font-size:19px}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.now div{border-top:3px solid var(--c);padding-top:12px}
+.now b{display:block;font-family:Spectral,Georgia,serif;font-size:20px;font-weight:600;line-height:1.25}
+.now span{color:var(--mute);font-size:14.5px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:8px}
+.sec-head p{color:var(--mute);margin:0}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px clamp(24px,5vw,64px);padding-block:34px;border-top:1px solid var(--rule)}
+.meta{color:var(--mute);font-size:14.5px;margin:6px 0 12px}
+.proj ul,.pkg ul{margin:0;padding-left:1.1em}
+.proj li,.pkg li{margin-bottom:6px}
+.links{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:10px;font-weight:500}
+.links a{padding:9px 0;display:inline-block}
+.panel{background:var(--tint);border-radius:12px;padding:20px;align-self:start}
+.panel h4{margin:0 0 4px;font-size:15px;font-weight:600}
+.panel .sub{font-size:13.5px;color:var(--mute);margin:0 0 10px}
+.step{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.step:first-of-type{border-top:0;padding-top:4px}
+.step>span{font-size:14px;font-weight:600}
+.prims{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px}
+.prims i{aspect-ratio:1;border-radius:2px;background:var(--rule)}
+.prims i.k{background:var(--coral)}
+.kept{display:flex;flex-wrap:wrap;gap:6px}
+.kept i{width:18px;height:18px;border-radius:3px;background:var(--p)}
+.chains{display:flex;flex-wrap:wrap;gap:10px 18px}
+.chain{display:flex;align-items:center}
+.chain i{width:18px;height:18px;border-radius:3px;background:var(--p);position:relative}
+.chain i+i{margin-left:12px}
+.chain i+i::before{content:"";position:absolute;right:100%;top:8px;width:12px;height:2px;background:var(--mute)}
+.gain{position:relative;height:34px}
+.gain .ax{position:absolute;left:0;right:0;top:16px;height:2px;background:var(--rule)}
+.gain .zero{position:absolute;left:18%;top:8px;width:2px;height:18px;background:var(--mute)}
+.gain .ci{position:absolute;left:40%;width:36%;top:9px;height:16px;border-radius:8px;background:color-mix(in srgb,var(--coral) 32%,transparent)}
+.gain .pt{position:absolute;left:57%;top:9px;width:16px;height:16px;border-radius:50%;background:var(--coral);transform:translateX(-50%)}
+.note{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.ctl{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:0 12px;align-items:start}
+.ctl>span{font-size:14px;font-weight:600;padding-top:11px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.seg button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 14.5px Inter,system-ui,sans-serif;cursor:pointer}
+.seg button:hover{border-color:var(--blue)}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg button.alt{border-style:dashed}
+.ctx{font-size:14.5px;margin:4px 0 8px;min-height:3.1em}
+.fig2{position:relative;height:200px;background:var(--bg);border:1px solid var(--rule);border-radius:10px}
+.fig2>svg{position:absolute;inset:0;width:100%;height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--mute);margin-top:8px}
+.lg i{display:inline-block;width:18px;height:3px;vertical-align:4px;margin-right:6px;border-radius:2px}
+.road{width:100%;height:auto;display:block;border-radius:10px;margin-top:10px}
+.ride{animation:ride 9s linear infinite}
+.ride.b2{animation-delay:-4.5s}
+@keyframes ride{from{transform:translateX(-130px)}to{transform:translateX(390px)}}
+.tickets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.ticket{border:1.5px dashed var(--coral);border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.4;background:var(--bg)}
+.ticket b{display:block;font-size:14.5px}
+.scene{width:100%;height:auto;display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mute);margin:8px 0 14px}
+.key i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:0}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.app{border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--bg)}
+.app .bar{height:22px;background:var(--rule);display:flex;gap:5px;align-items:center;padding-left:9px}
+.app .bar i{width:7px;height:7px;border-radius:50%;background:var(--mute);opacity:.6}
+.app div:last-child{padding:10px 12px;font-size:14px;line-height:1.35}
+.app b{display:block;font-size:15px}
+.db{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:11px 0;border-top:1px solid var(--rule);font-size:14.5px}
+.db:first-of-type{border-top:0}
+.track{position:relative;height:22px}
+.track::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--rule)}
+.track .seg{position:absolute;top:8px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--coral) 45%,transparent)}
+.track .a,.track .b{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%)}
+.track .a{background:var(--bg);border:2px solid var(--mute)}
+.track .b{background:var(--coral)}
+.db b{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.db b small{font-weight:400;color:var(--mute);font-size:13.5px}
+.pkgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:20px}
+.pkg{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:clamp(18px,2.5vw,28px);display:flex;flex-direction:column;gap:12px}
+.pkg .tag{font-size:14.5px;color:var(--mute);margin:0}
+.cmd{display:flex;align-items:center;gap:8px;background:var(--field);color:#fff;border-radius:8px;padding:6px 6px 6px 14px}
+.cmd code{font:500 14.5px "JetBrains Mono",ui-monospace,Menlo,monospace;flex:1;overflow-wrap:anywhere}
+.cmd code::before{content:"$ ";opacity:.6}
+.cmd button{min-height:40px;min-width:72px;border:0;border-radius:6px;background:rgba(255,255,255,.16);color:#fff;font:500 14px Inter,sans-serif;cursor:pointer}
+.cmd button:hover{background:rgba(255,255,255,.28)}
+.m{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:14.5px}
+.bars{display:grid;gap:9px}
+.bar2{height:12px;background:var(--rule);border-radius:3px;overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--coral)}
+.m b{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13.5px;padding:4px 10px;border-radius:999px;background:var(--tint);border:1px solid var(--rule)}
+.pkg .links{margin-top:auto}
+.railhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 24px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend i.ring{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
+.ctrl{display:flex;gap:8px}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.ctrl button:hover{border-color:var(--blue);color:var(--blue)}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:6px 2px 16px;margin-top:20px}
+.node{flex:1 0 clamp(250px,25vw,300px);scroll-snap-align:start;position:relative;padding:44px 22px 0 0;display:flex;flex-direction:column}
+.node::before{content:"";position:absolute;left:9px;right:0;top:16px;height:2px;background:var(--rule)}
+.node:last-child::before{display:none}
+.node::after{content:"";position:absolute;right:6px;top:12px;width:9px;height:9px;border-top:2px solid var(--mute);border-right:2px solid var(--mute);transform:rotate(45deg)}
+.node:last-child::after{display:none}
+.dot{position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg)}
+.edu .dot{background:var(--bg);box-shadow:inset 0 0 0 3px var(--c),0 0 0 4px var(--bg)}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:16px;flex:1}
+.card .d{font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.card b{display:block;font-family:Spectral,Georgia,serif;font-size:19px;font-weight:600;line-height:1.25;margin:4px 0 2px}
+.card .o{font-size:14px;color:var(--mute);display:block;margin-bottom:8px}
+.card p{font-size:15px;margin:0}
+.papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:20px}
+.paper{border:1px solid var(--rule);border-radius:4px 18px 4px 4px;padding:22px;display:flex;flex-direction:column;gap:8px;background:var(--bg);position:relative}
+.paper .v{font-size:13.5px;font-weight:600;color:var(--c)}
+.paper .t{font-family:Spectral,Georgia,serif;font-size:20px;line-height:1.28;font-weight:500;color:var(--ink);text-decoration:none}
+.paper a.t:hover{color:var(--blue);text-decoration:underline}
+.paper .a{font-size:14px;color:var(--mute)}
+.paper .a strong{color:var(--ink);font-weight:600}
+.paper .lines{display:grid;gap:6px;margin-top:auto;padding-top:10px}
+.paper .lines i{height:6px;border-radius:3px;background:var(--rule)}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:20px}
+.tools h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+.tools h4 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+footer.band{background:var(--field);color:#fff}
+footer a{color:#fff}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px clamp(24px,5vw,64px);align-items:end}
+.contact p{color:#e6e8ff}
+.clist{list-style:none;margin:0;padding:0;font-size:17px}
+.clist li{padding:10px 0;border-top:1px solid rgba(255,255,255,.25);display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
+.clist a{padding:2px 0}
+.clist span{color:#c9ccff;overflow-wrap:anywhere}
+.fine{font-size:13px;color:#c9ccff;margin-top:36px}
+@media(max-width:980px){.papers{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.lede,.intro,.proj,.pkgs,.contact{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}.now{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.ctl{grid-template-columns:minmax(0,1fr)}.ctl>span{padding-top:4px}.tickets{grid-template-columns:minmax(0,1fr)}.step,.db{grid-template-columns:minmax(0,1fr)}.db .track{grid-row:3}.apps{grid-template-columns:minmax(0,1fr)}.m{grid-template-columns:minmax(0,1fr) auto}.m .bar2{grid-column:1/-1;grid-row:2}.tools{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ghost{transition:none}.ride{animation:none;transform:translateX(var(--x))}}
+</style>
+</head>
+<body>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="me" href="#top">Aryamaan Basu Roy</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#open-source">Open source</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <h1>Machine learning that holds up outside the lab.</h1>
+    <div class="lede">
+      <p>I'm an ML engineer and researcher finishing my M.Sc. at RWTH Aachen. I work on AutoML and uncertainty quantification for time series, and on computer vision systems for steel plants and road traffic.</p>
+      <div class="cta">
+        <a class="main" href="mailto:basuroyaryamaan@gmail.com">Email me</a>
+        <a href="https://github.com/aryamaan-roy">GitHub</a>
+        <a href="https://www.linkedin.com/in/aryamaan-basu-roy">LinkedIn</a>
+      </div>
+    </div>
+    <div class="fig" id="fig" role="img" aria-label="A time series with a forecast and a shaded conformal prediction interval; faint augmented copies of the history change between jitter, scaling, time warp and magnitude warp."><svg id="plot"></svg></div>
+    <p class="cap">Illustration: a forecast with a conformal interval, overlaid with augmented copies of the history. That is my thesis in one picture.</p>
+  </div>
+</header>
+
+<main>
+<section class="band" id="about">
+  <div class="wrap intro">
+    <h2>About</h2>
+    <div>
+      <p class="lead">Most of my work has gone into systems that people actually use: computer vision for steel-plant processes, a dashcam system that detects traffic violations, and open-source libraries that other researchers install from PyPI.</p>
+      <p>My master's thesis at the Chair for AI Methodology (Prof. Holger Hoos) uses meta-learning and conformal prediction to recommend data-augmentation policies for new time-series datasets, with calibrated uncertainty on the expected gain. Alongside it, I build and deploy vision models at RWTH's Department for Industrial Furnaces and Heat Engineering. Before Aachen, I studied computer science at IIIT Hyderabad, where I co-authored DashCop, published at WACV 2025.</p>
+      <div class="now">
+        <div style="--c:var(--blue)"><b>Thesis at RWTH</b><span>AutoML and conformal prediction for time series</span></div>
+        <div style="--c:var(--coral)"><b>Vision in industry</b><span>models deployed as Streamlit and React apps</span></div>
+        <div style="--c:var(--ink)"><b>Open to roles</b><span>in ML engineering, data and AI consulting, and research, across Germany and Europe</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Selected work</h2><p>Each project, drawn the way it works.</p></div>
+
+    <article class="proj">
+      <div>
+        <h3>Conformalised augmentation selection for time series</h3>
+        <p class="meta">Master's thesis · Chair for AI Methodology, RWTH Aachen · Jan 2026 to present</p>
+        <ul>
+          <li>Treats augmentation design for contrastive (TS2Vec) and forecasting (N-BEATS, N-HiTS) models as an AutoML / algorithm-selection problem across UCR/UEA benchmarks.</li>
+          <li>A meta-learning pipeline maps dataset meta-features and policy encodings to expected gain, so new datasets get recommendations without per-dataset search.</li>
+          <li>Hierarchical pruning screens 45 primitives and keeps the top 8 for composite policies of length 3 or less.</li>
+          <li>A two-tower neural meta-model with quantile heads, calibrated with conformalised quantile regression (CQR) for distribution-free coverage.</li>
+        </ul>
+        <p class="note">Supervised by Prof. Holger H. Hoos and Wadie Skaf. Submission expected January 2027.</p>
+      </div>
+      <div class="panel">
+        <h4>Try it: augment a real-world signal</h4>
+        <p class="sub">When labelled data is scarce, augmentation makes realistic variants of it. Pick a use case and a transformation. My thesis predicts which of these will help on a new dataset, and how sure that prediction is.</p>
+        <div class="ctl"><span>Use case</span><div class="seg" data-g="sc"><button type="button" data-v="ecg" aria-pressed="true">Heart ECG</button><button type="button" data-v="vib" aria-pressed="false">Machine vibration</button><button type="button" data-v="load" aria-pressed="false">Power demand</button></div></div>
+        <p class="ctx" id="ctx"></p>
+        <div class="fig2" id="fig2" role="img" aria-label="Original signal and its augmented version"><svg id="pg"></svg></div>
+        <div class="lg"><span><i style="background:var(--mute)"></i>original</span><span><i style="background:var(--coral)"></i>augmented</span></div>
+        <div class="ctl" style="margin-top:12px"><span>Augmentation</span><div class="seg" data-g="au"><button type="button" data-v="jitter" aria-pressed="true">Jitter</button><button type="button" data-v="scale" aria-pressed="false">Scaling</button><button type="button" data-v="tw" aria-pressed="false">Time warp</button><button type="button" data-v="mw" aria-pressed="false">Magnitude warp</button></div></div>
+        <div class="ctl"><span>Intensity</span><div class="seg" data-g="lv"><button type="button" data-v="0.5" aria-pressed="false">Low</button><button type="button" data-v="1" aria-pressed="true">Medium</button><button type="button" data-v="1.7" aria-pressed="false">High</button><button type="button" id="again" class="alt">New sample</button></div></div>
+        <p class="note">The signals are synthetic and drawn in your browser.</p>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>Vision for an electric arc furnace</h3>
+        <p class="meta">Student Research Assistant · Industrial Furnaces and Heat Engineering (IOB), RWTH Aachen · May 2025 to present</p>
+        <ul>
+          <li>A single-camera system that estimates the depth of the hot heel, the molten metal left in the furnace after tapping. Delivered as a Streamlit web app and being deployed at an industrial EAF plant.</li>
+          <li>YOLO26 detectors for the furnace top and hot heel, plus fine-tuned monocular depth foundation models (ZoeDepth, Depth Anything v1–v3) that output metric depth.</li>
+          <li>A bubble-detection model for metallurgical processes, served through a React web app with GPU-accelerated real-time inference on process video.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <svg class="scene" viewBox="0 0 440 250" role="img" aria-label="Cross-section of an electric arc furnace with molten hot heel, a camera above, detection boxes and a depth arrow">
+          <defs>
+            <linearGradient id="melt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb04a"/><stop offset="1" stop-color="#e8492a"/></linearGradient>
+            <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d" stop-opacity="0"/><stop offset="1" stop-color="#ff8a3d" stop-opacity=".35"/></linearGradient>
+          </defs>
+          <path d="M392 18 L250 150 L330 150 Z" fill="var(--blue)" fill-opacity=".1"/>
+          <rect x="372" y="8" width="44" height="26" rx="5" fill="var(--steel)"/>
+          <circle cx="380" cy="21" r="7" fill="var(--blue)"/>
+          <rect x="160" y="10" width="16" height="78" rx="3" fill="var(--brick)"/>
+          <rect x="196" y="4" width="16" height="84" rx="3" fill="var(--brick)"/>
+          <rect x="232" y="10" width="16" height="78" rx="3" fill="var(--brick)"/>
+          <path d="M48 92 L392 92 L368 214 Q220 248 72 214 Z" fill="var(--steel)"/>
+          <path d="M70 104 L370 104 L350 204 Q220 232 90 204 Z" fill="var(--brick)"/>
+          <path d="M70 104 L370 104 L366 112 L74 112 Z" fill="#fff" fill-opacity=".12"/>
+          <path d="M92 110 L348 110 L340 160 L100 160 Z" fill="url(#glow)"/>
+          <path d="M100 160 Q220 146 340 160 L344 196 Q220 226 96 196 Z" fill="url(#melt)"/>
+          <path d="M112 160 Q220 150 328 160" fill="none" stroke="#ffe0a3" stroke-width="2" stroke-opacity=".8"/>
+          <rect x="44" y="84" width="352" height="26" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4"/>
+          <rect x="94" y="144" width="254" height="74" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="220" y1="155" x2="220" y2="214" stroke="var(--ink)" stroke-width="2.5"/>
+          <path d="M214 163 L220 154 L226 163 M214 206 L220 215 L226 206" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+          <path d="M226 170 h8 M226 184 h8 M226 198 h8" stroke="var(--ink)" stroke-width="1.5"/>
+        </svg>
+        <div class="key"><span><i style="border:2px dashed var(--blue)"></i>YOLO26 detections: furnace top, hot heel</span><span><i style="background:var(--ink);height:3px"></i>metric depth from the fine-tuned depth model</span></div>
+        <div class="apps">
+          <div class="app"><div class="bar"><i></i><i></i><i></i></div><div><b>Streamlit app</b>hot-heel depth, for the EAF plant</div></div>
+          <div class="app"><div class="bar"><i></i><i></i><i></i></div><div><b>React app</b>real-time bubble detection on GPU</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>DashCop: traffic-violation tickets from dashcam video</h3>
+        <p class="meta">Undergraduate Researcher · CVIT, IIIT Hyderabad · May 2023 to Aug 2024 · WACV 2025</p>
+        <ul>
+          <li>An end-to-end pipeline: detection, rider–motorcycle association, tracking, violation classification and licence-plate OCR, evaluated on the 600K-frame RideSafe-400 dataset.</li>
+          <li>Segmentation and Cross-Association (SAC), a YOLOv8 extension that links each rider to their motorcycle.</li>
+          <li>Cross-AssociationSORT: joint rider–motorcycle tracking as an integer linear program (Gurobi), best HOTA, MOTA and IDF1 against ByteTrack, BoT-SORT, Deep OC-SORT and Hybrid-SORT.</li>
+          <li>A synthetic licence-plate generator with realistic augmentations to train the OCR model.</li>
+        </ul>
+        <div class="links"><a href="https://openaccess.thecvf.com/content/WACV2025/html/Rawat_DashCop_Automated_E-Ticket_Generation_for_Two-Wheeler_Traffic_Violations_using_Dashcam_WACV_2025_paper.html">Paper</a><a href="https://dash-cop.github.io/">Project page</a></div>
+      </div>
+      <div class="panel">
+        <h4>Two violations DashCop catches</h4>
+        <svg class="road" viewBox="0 0 360 232" role="img" aria-label="Two motorcycles ride past: one rider without a helmet, flagged 'no helmet', and a motorcycle with three riders, flagged 'triple riding'. Number plates are boxed for OCR.">
+          <defs>
+            <g id="bk">
+              <circle cx="0" cy="0" r="14" fill="none" stroke="var(--ink)" stroke-width="5"/>
+              <circle cx="74" cy="0" r="14" fill="none" stroke="var(--ink)" stroke-width="5"/>
+              <circle cx="0" cy="0" r="3" fill="var(--ink)"/><circle cx="74" cy="0" r="3" fill="var(--ink)"/>
+              <path d="M0 0 L22 -20 L56 -20 L74 0" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M12 -21 Q38 -40 66 -26 L61 -15 L16 -15 Z" fill="var(--blue)"/>
+              <path d="M60 -26 L68 -44 L77 -46" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="-17" y="-27" width="14" height="10" rx="1.5" fill="#fff" stroke="var(--ink)" stroke-width="1.2"/>
+              <rect x="-21" y="-31" width="22" height="18" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 2"/>
+            </g>
+            <g id="rd">
+              <path d="M0 0 L12 14 L20 15" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="-7" y="-30" width="14" height="32" rx="7" fill="currentColor"/>
+              <path d="M3 -24 L16 -14" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="1" cy="-38" r="8" fill="#c68b59"/>
+            </g>
+            <path id="hm" d="M-9 -38 A10 10 0 0 1 11 -38 L11 -35 L-9 -35 Z" fill="var(--blue)"/>
+          </defs>
+          <rect x="0" y="0" width="360" height="232" fill="var(--tint)"/>
+          <rect x="0" y="86" width="360" height="146" fill="var(--road)"/>
+          <rect x="0" y="82" width="360" height="5" fill="var(--brick)"/>
+          <line x1="0" y1="168" x2="360" y2="168" stroke="var(--bg)" stroke-width="3" stroke-dasharray="16 12"/>
+          <g transform="translate(0,142)"><g class="ride" style="--x:60px">
+            <use href="#bk"/>
+            <use href="#rd" x="40" y="-24" style="color:var(--brick)"/>
+            <rect x="28" y="-74" width="26" height="24" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <rect x="28" y="-94" width="66" height="18" rx="3" fill="var(--coral)"/>
+            <text x="34" y="-81" fill="#fff" font-size="12" font-weight="600" font-family="Inter,sans-serif">no helmet</text>
+          </g></g>
+          <g transform="translate(0,212)"><g class="ride b2" style="--x:230px">
+            <use href="#bk"/>
+            <use href="#rd" x="18" y="-24" style="color:var(--mute)"/>
+            <use href="#rd" x="34" y="-24" style="color:var(--brick)"/>
+            <use href="#rd" x="50" y="-24" style="color:var(--mute)"/>
+            <use href="#hm" x="50" y="-24"/>
+            <rect x="-24" y="-74" width="106" height="92" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <rect x="-24" y="-94" width="86" height="18" rx="3" fill="var(--coral)"/>
+            <text x="-18" y="-81" fill="#fff" font-size="12" font-weight="600" font-family="Inter,sans-serif">triple riding</text>
+          </g></g>
+        </svg>
+        <div class="tickets">
+          <div class="ticket"><b>E-ticket: no helmet</b>rider tracked, plate read by OCR</div>
+          <div class="ticket"><b>E-ticket: triple riding</b>riders linked to one motorcycle</div>
+        </div>
+        <h4 style="margin-top:18px">What each piece added</h4>
+        <p class="sub">Hollow dot: before · filled dot: after</p>
+        <div class="db"><span>Rider–motorcycle association</span><div class="track"><span class="seg" style="left:58.5%;width:25.5%"></span><span class="a" style="left:58.5%"></span><span class="b" style="left:84%"></span></div><b>58.5 → 84.0% <small>vs prior work</small></b></div>
+        <div class="db"><span>Licence-plate OCR</span><div class="track"><span class="seg" style="left:71.4%;width:14.3%"></span><span class="a" style="left:71.4%"></span><span class="b" style="left:85.7%"></span></div><b>71.4 → 85.7% <small>+ synthetic plates</small></b></div>
+        <div class="db"><span>End-to-end system F1</span><div class="track"><span class="seg" style="left:72.2%;width:9.9%"></span><span class="a" style="left:72.2%"></span><span class="b" style="left:82.1%"></span></div><b>72.2 → 82.1% <small>+ human review</small></b></div>
+        <p class="note">Tracks run from 0 to 100%.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band tinted" id="open-source">
+  <div class="wrap">
+    <div class="sec-head"><h2>Open source</h2><p>Two time-series libraries I build on and contribute to.</p></div>
+    <div class="pkgs">
+      <article class="pkg">
+        <h3>RATS / RATSpy</h3>
+        <p class="tag">Rapid Augmentations for Time Series: a high-performance augmentation library in Rust with Python bindings. Co-developer, Chair for AI Methodology, RWTH Aachen.</p>
+        <div class="cmd"><code>pip install ratspy</code><button type="button" data-copy="pip install ratspy">Copy</button></div>
+        <ul>
+          <li>17 augmenters (basic, frequency-domain and time-warping) behind one parallel pipeline, built with Rayon and exposed to Python through PyO3/maturin.</li>
+          <li>Published on PyPI and crates.io, described in an arXiv preprint.</li>
+        </ul>
+        <div class="bars">
+          <div class="m"><span>Average speedup vs tsaug</span><div class="bar2"><i style="width:74.5%"></i></div><b>74.5%</b></div>
+          <div class="m"><span>Speedup, large datasets</span><div class="bar2"><i style="width:94.8%"></i></div><b>up to 94.8%</b></div>
+          <div class="m"><span>Lower peak memory</span><div class="bar2"><i style="width:47.9%"></i></div><b>up to 47.9%</b></div>
+        </div>
+        <p class="note" style="margin:0">Benchmarked on 143 UCR datasets.</p>
+        <div class="links"><a href="https://github.com/HyperVectors/RATS">GitHub</a><a href="https://pypi.org/project/ratspy/">PyPI</a><a href="https://arxiv.org/abs/2601.03159">arXiv paper</a></div>
+      </article>
+      <article class="pkg">
+        <h3>chronocratic-models</h3>
+        <p class="tag">Self-supervised time-series representation models in PyTorch Lightning. Contributor.</p>
+        <div class="cmd"><code>pip install chronocratic-models</code><button type="button" data-copy="pip install chronocratic-models">Copy</button></div>
+        <ul>
+          <li>Ported two contrastive models into the library: SimCLR with a 1-D ResNet encoder, and MHCCL (hierarchical cluster-wise contrastive learning).</li>
+          <li>Each comes with a configuration dataclass, documented differences from the reference code, and equivalence tests.</li>
+          <li>Reimplemented FINCH clustering in PyTorch so it runs on the input's device, removing the scikit-learn and pynndescent dependencies.</li>
+          <li>Found and fixed a reshape error in the reference MHCCL implementation that broke its contrastive logits.</li>
+        </ul>
+        <div class="chips"><span>SimCLR</span><span>MHCCL</span><span>FINCH in PyTorch</span><span>equivalence tests</span><span>PyTorch Lightning</span></div>
+        <div class="links"><a href="https://github.com/chronocratic/chronocratic-models">GitHub</a><a href="https://pypi.org/project/chronocratic-models/">PyPI</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="railhead">
+      <div>
+        <h2>Experience</h2>
+        <div class="legend"><span><i style="--c:var(--blue)"></i>time series and AutoML</span><span><i style="--c:var(--coral)"></i>computer vision</span><span><i style="--c:var(--mute)"></i>software engineering</span></div>
+      </div>
+      <div class="ctrl" id="ctrl"><button type="button" id="prev" aria-label="Scroll to newer">←</button><button type="button" id="next" aria-label="Scroll to older">→</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Experience, newest first. Scroll sideways or use the arrow keys.">
+      <div class="node" style="--c:var(--blue)"><span class="dot"></span><div class="card"><span class="d">Jan 2026 – now</span><b>Master's thesis researcher</b><span class="o">Chair for AI Methodology, RWTH Aachen</span><p>Meta-learning and conformal prediction to pick augmentations for unseen time-series datasets.</p></div></div>
+      <div class="node" style="--c:var(--coral)"><span class="dot"></span><div class="card"><span class="d">May 2025 – now</span><b>Student Research Assistant, Computer Vision</b><span class="o">IOB, RWTH Aachen</span><p>Hot-heel depth estimation and real-time bubble detection, deployed as Streamlit and React apps.</p></div></div>
+      <div class="node" style="--c:var(--coral)"><span class="dot"></span><div class="card"><span class="d">May 2023 – Aug 2024</span><b>Undergraduate Researcher</b><span class="o">CVIT, IIIT Hyderabad</span><p>Segmentation, multi-object tracking and synthetic data for DashCop (WACV 2025).</p></div></div>
+      <div class="node" style="--c:var(--coral)"><span class="dot"></span><div class="card"><span class="d">Aug 2022 – Apr 2023</span><b>Undergraduate Researcher</b><span class="o">Memory and Neurodynamics (MANDA) Lab, IIIT Hyderabad</span><p>Unsupervised event segmentation of vlog videos, packaged as a web app.</p></div></div>
+      <div class="node" style="--c:var(--mute)"><span class="dot"></span><div class="card"><span class="d">Apr – Jun 2022</span><b>Full-stack Developer Intern</b><span class="o">Upjao</span><p>React and Firebase modules for an agri-tech startup automating commodity quality assessment.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tinted" id="publications">
+  <div class="wrap">
+    <div class="sec-head"><h2>Publications</h2><p>Peer-reviewed, preprint and seminar work.</p></div>
+    <div class="papers">
+      <article class="paper" style="--c:var(--coral)"><span class="v">WACV 2025 · pp. 5387–5397</span><a class="t" href="https://openaccess.thecvf.com/content/WACV2025/html/Rawat_DashCop_Automated_E-Ticket_Generation_for_Two-Wheeler_Traffic_Violations_using_Dashcam_WACV_2025_paper.html">DashCop: Automated E-Ticket Generation for Two-Wheeler Traffic Violations Using Dashcam Videos</a><span class="a">D. Rawat*, K. Gupta*, <strong>A. Basu Roy</strong>, R. K. Sarvadevabhatla</span></article>
+      <article class="paper" style="--c:var(--blue)"><span class="v">Preprint · arXiv:2601.03159, 2026</span><a class="t" href="https://arxiv.org/abs/2601.03159">Rapid Augmentations for Time Series (RATS): A High-Performance Library for Time Series Augmentation</a><span class="a">W. Skaf, F. Kern, <strong>A. Basu Roy</strong>, T. Pradhan, R. Kalkreuth, H. H. Hoos</span></article>
+      <article class="paper" style="--c:var(--mute)"><span class="v">Seminar report · Safety in AI, RWTH Aachen, 2026</span><span class="t">Where Models Look: Class-Specific Visual Explanations from CAM to Transformers</span><span class="a"><strong>A. Basu Roy</strong>, P.-M. Block</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="sec-head"><h2>Toolbox</h2><p>What I reach for, grouped by the work it serves.</p></div>
+    <div class="tools">
+      <div><h4><i style="--c:var(--blue)"></i>Time series &amp; AutoML</h4><div class="chips"><span>meta-learning</span><span>algorithm selection</span><span>conformal prediction</span><span>CQR</span><span>contrastive learning</span><span>forecasting</span><span>aeon</span></div></div>
+      <div><h4><i style="--c:var(--coral)"></i>Computer vision</h4><div class="chips"><span>detection</span><span>segmentation</span><span>multi-object tracking</span><span>depth estimation</span><span>Ultralytics YOLO</span><span>OpenCV</span><span>synthetic data</span></div></div>
+      <div><h4><i style="--c:var(--ink)"></i>ML frameworks</h4><div class="chips"><span>PyTorch</span><span>Lightning</span><span>Hugging Face</span><span>scikit-learn</span><span>TensorFlow/Keras</span><span>CUDA</span></div></div>
+      <div><h4><i style="--c:var(--mute)"></i>Engineering</h4><div class="chips"><span>Python</span><span>Rust</span><span>C++</span><span>SQL</span><span>React</span><span>Streamlit</span><span>Docker</span><span>Gurobi</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2 style="color:#fff">Let's talk</h2>
+        <p>I'm open to roles in ML engineering, data and AI consulting, and research. If you work on problems where models have to hold up in the real world, I'd like to hear about them.</p>
+      </div>
+      <ul class="clist">
+        <li><a href="mailto:basuroyaryamaan@gmail.com">Email</a><span>basuroyaryamaan@gmail.com</span></li>
+        <li><a href="https://github.com/aryamaan-roy">GitHub</a><span>github.com/aryamaan-roy</span></li>
+        <li><a href="https://www.linkedin.com/in/aryamaan-basu-roy">LinkedIn</a><span>linkedin.com/in/aryamaan-basu-roy</span></li>
+      </ul>
+    </div>
+    <p class="fine">Aryamaan Basu Roy · Aachen, Germany</p>
+  </div>
+</footer>
+
+<script>
+{
+  const s0 = {v: 42};
+  const rnd = () => (s0.v = s0.v * 16807 % 2147483647) / 2147483647;
+  const N = 96, SPLIT = 70;
+  const smooth = i => 0.5 + 0.17 * Math.sin(2 * Math.PI * i / 24) + 0.07 * Math.sin(2 * Math.PI * i / 9 + 1) + 0.0022 * i;
+  const hist = [];
+  for (let i = 0; i < SPLIT; i++) hist.push(smooth(i) + 0.05 * (rnd() - 0.5));
+  const fc = [];
+  for (let i = SPLIT - 1; i < N; i++) fc.push({i, m: smooth(i), w: 0.045 + 0.0042 * (i - SPLIT + 1)});
+  const mean = hist.reduce((a, b) => a + b, 0) / hist.length;
+  const noise = hist.map(() => 0.09 * (rnd() - 0.5));
+  const interp = x => { const a = Math.max(0, Math.min(SPLIT - 1, Math.floor(x))), b = Math.min(SPLIT - 1, a + 1), t = x - a; return hist[a] * (1 - t) + hist[b] * t; };
+  const augs = [
+    {name: 'jitter', f: (v, i) => v + noise[i]},
+    {name: 'scaling', f: v => mean + (v - mean) * 1.3},
+    {name: 'time warp', f: (v, i) => interp(i + 4 * Math.sin(2 * Math.PI * i / SPLIT))},
+    {name: 'magnitude warp', f: (v, i) => v * (1 + 0.14 * Math.sin(2 * Math.PI * i / 38 + 1))}
+  ];
+  const all = hist.slice();
+  augs.forEach(a => hist.forEach((v, i) => all.push(a.f(v, i))));
+  fc.forEach(p => { all.push(p.m - p.w); all.push(p.m + p.w); });
+  const lo = Math.min(...all), hi = Math.max(...all);
+  const svg = document.getElementById('plot');
+  const fig = document.getElementById('fig');
+  let k = 0;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const draw = () => {
+    const W = fig.clientWidth, H = fig.clientHeight;
+    if (!W || !H) return;
+    const narrow = W < 520;
+    const T = 36, B = 30, L = 2, R = 2;
+    const x = i => L + (W - L - R) * i / (N - 1);
+    const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+    const path = arr => arr.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+    const top = fc.map(p => x(p.i).toFixed(1) + ' ' + y(p.m + p.w).toFixed(1));
+    const bot = fc.slice().reverse().map(p => x(p.i).toFixed(1) + ' ' + y(p.m - p.w).toFixed(1));
+    const band = 'M' + top.join('L') + 'L' + bot.join('L') + 'Z';
+    const med = fc.map((p, j) => (j ? 'L' : 'M') + x(p.i).toFixed(1) + ' ' + y(p.m).toFixed(1)).join('');
+    const ghost = path(hist.map((v, i) => augs[k].f(v, i)));
+    const sx = x(SPLIT - 1);
+    const lp = fc[Math.floor(fc.length * 0.72)];
+    const lx = x(lp.i), ly = y(lp.m + lp.w);
+    svg.innerHTML =
+      '<path d="' + band + '" fill="var(--coral)" fill-opacity=".38"/>' +
+      '<line x1="' + sx + '" y1="' + (T - 6) + '" x2="' + sx + '" y2="' + (H - B + 4) + '" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 5"/>' +
+      '<path class="ghost" id="gh" d="' + ghost + '" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6"/>' +
+      '<path d="' + path(hist) + '" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="' + med + '" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="6 5"/>' +
+      '<text x="' + L + '" y="18" fill="#fff">' + (narrow ? '' : 'augmented history: ') + augs[k].name + '</text>' +
+      '<text x="' + (W - R) + '" y="18" fill="#fff" text-anchor="end">' + (narrow ? '90% interval' : '90% conformal interval') + '</text>' +
+      '<line x1="' + (W - R - (narrow ? 40 : 70)) + '" y1="24" x2="' + lx + '" y2="' + (ly - 3) + '" stroke="#fff" stroke-opacity=".7"/>' +
+      '<text x="' + (sx - 8) + '" y="' + (H - 8) + '" fill="#fff" text-anchor="end" fill-opacity=".85">history</text>' +
+      '<text x="' + (sx + 8) + '" y="' + (H - 8) + '" fill="#fff" fill-opacity=".85">forecast</text>';
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(fig);
+  draw();
+  if (!reduce) {
+    setInterval(() => {
+      const g = document.getElementById('gh');
+      if (!g) return;
+      g.style.opacity = 0;
+      setTimeout(() => {
+        k = (k + 1) % augs.length;
+        draw();
+        const g2 = document.getElementById('gh');
+        if (g2) { g2.style.opacity = 0; requestAnimationFrame(() => requestAnimationFrame(() => { g2.style.opacity = 1; })); }
+      }, 500);
+    }, 2800);
+  }
+
+  const gs = (d, w) => Math.exp(-((d / w) ** 2));
+  const sig = {
+    ecg: t => { let v = 0; for (let b = 0; b < 4; b++) { const d = t - (0.12 + 0.25 * b); v += 0.12 * gs(d + 0.06, 0.014) - 0.12 * gs(d + 0.014, 0.005) + gs(d, 0.007) - 0.22 * gs(d - 0.014, 0.006) + 0.3 * gs(d - 0.08, 0.024); } return v; },
+    vib: t => 0.5 * Math.sin(2 * Math.PI * 12 * t) + 0.25 * Math.sin(2 * Math.PI * 31 * t) + 0.9 * gs(t - 0.64, 0.05) * Math.sin(2 * Math.PI * 85 * t),
+    load: t => { const f = (t * 3) % 1; return 0.4 + 0.28 * gs(f - 0.33, 0.08) + 0.4 * gs(f - 0.77, 0.09) + 0.08 * t; }
+  };
+  const ctx = {
+    ecg: 'Hospitals have few labelled examples of rare arrhythmias. Augmented heartbeats give a classifier more to learn from without new patients.',
+    vib: 'Machine faults are rare, so sensor data has few fault examples. Augmentation stretches those few into many, for fault detection.',
+    load: 'Grid operators forecast daily power demand. Variants of daily patterns help forecasting models generalise to unusual days.'
+  };
+  const st = {sc: 'ecg', au: 'jitter', lv: 1, seed: 7};
+  const n = 400;
+  const fig2 = document.getElementById('fig2'), pg = document.getElementById('pg');
+  const drawPg = () => {
+    const W = fig2.clientWidth, H = fig2.clientHeight;
+    if (!W || !H) return;
+    const base = Array.from({length: n}, (_, i) => sig[st.sc](i / n));
+    let mn = Math.min(...base), mx = Math.max(...base);
+    const rg = mx - mn, s = st.lv;
+    const r = {v: st.seed * 7919 + 13};
+    const u = () => (r.v = r.v * 16807 % 2147483647) / 2147483647;
+    const gauss = () => Math.sqrt(-2 * Math.log(u() + 1e-9)) * Math.cos(2 * Math.PI * u());
+    const at = x => { const a = Math.max(0, Math.min(n - 1, Math.floor(x))), b = Math.min(n - 1, a + 1), t = x - a; return base[a] * (1 - t) + base[b] * t; };
+    let aug;
+    if (st.au === 'jitter') aug = base.map(v => v + 0.045 * s * rg * gauss());
+    else if (st.au === 'scale') { const f = 1 + 0.22 * s * (u() < 0.5 ? -1 : 1); aug = base.map(v => v * f); }
+    else if (st.au === 'tw') { const ph = u() * 2 * Math.PI; aug = base.map((_, i) => at(i + s * n * 0.03 * Math.sin(2 * Math.PI * 2 * i / n + ph))); }
+    else { const ph = u() * 2 * Math.PI; aug = base.map((v, i) => v * (1 + 0.28 * s * Math.sin(2 * Math.PI * 1.3 * i / n + ph))); }
+    mn = Math.min(mn, ...aug); mx = Math.max(mx, ...aug);
+    const P = 14;
+    const x = i => P + (W - 2 * P) * i / (n - 1);
+    const y = v => P + (H - 2 * P) * (1 - (v - mn) / (mx - mn));
+    const path = a => a.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+    pg.innerHTML = '<path d="' + path(base) + '" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-opacity=".8"/><path d="' + path(aug) + '" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linejoin="round"/>';
+    document.getElementById('ctx').textContent = ctx[st.sc];
+  };
+  const pro = new ResizeObserver(drawPg);
+  pro.observe(fig2);
+  for (const grp of document.querySelectorAll('.seg[data-g]')) {
+    grp.addEventListener('click', e => {
+      const b = e.target.closest('button[data-v]');
+      if (!b) return;
+      for (const o of grp.querySelectorAll('button[data-v]')) o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      const g = grp.dataset.g;
+      st[g] = g === 'lv' ? parseFloat(b.dataset.v) : b.dataset.v;
+      drawPg();
+    });
+  }
+  document.getElementById('again').addEventListener('click', () => { st.seed += 1; drawPg(); });
+  drawPg();
+
+  for (const b of document.querySelectorAll('[data-copy]')) {
+    b.addEventListener('click', () => {
+      const done = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Copy'; }, 1600); };
+      try { navigator.clipboard.writeText(b.dataset.copy).then(() => done('Copied'), () => done('Select it')); } catch (e) { done('Select it'); }
+    });
+  }
+
+  const rail = document.getElementById('rail');
+  const step = dir => { const n = rail.querySelector('.node'); rail.scrollBy({left: dir * (n ? n.getBoundingClientRect().width : 280), behavior: reduce ? 'auto' : 'smooth'}); };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  const ctrl = document.getElementById('ctrl');
+  const fit = () => { ctrl.style.visibility = rail.scrollWidth > rail.clientWidth + 2 ? 'visible' : 'hidden'; };
+  const rro = new ResizeObserver(fit);
+  rro.observe(rail);
+  rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+}
+</script>
+</body>
+</html>
